@@ -24,19 +24,33 @@ impl Package {
     }
 
     // TODO: Add the correct return type to the function signature.
-    fn is_international(&self) {
+    fn is_international(&self) -> bool {
         // TODO: Read the tests that use this method to find out when a package
         // is considered international.
+        self.sender_country != self.recipient_country
     }
 
     // TODO: Add the correct return type to the function signature.
-    fn get_fees(&self, cents_per_gram: u32) {
+    fn get_fees(&self, cents_per_gram: u32) -> u32 {
         // TODO: Calculate the package's fees.
+        self.weight_in_grams * cents_per_gram
     }
 }
 
 fn main() {
-    // You can optionally experiment here.
+    let cents_per_gram = 3;
+
+    let international_package = Package::new(String::from("Indonesia"), String::from("Japan"), 10);
+    assert!(international_package.is_international());
+    let international_fee = international_package.get_fees(cents_per_gram);
+    assert_eq!(international_fee, 30);
+    println!("International shipping costs {international_fee} cents.");
+
+    let local_package = Package::new(String::from("Indonesia"), String::from("Indonesia"), 20);
+    assert!(!local_package.is_international());
+    let local_fee = local_package.get_fees(cents_per_gram);
+    assert_eq!(local_fee, 60);
+    println!("Local shipping costs {local_fee} cents.");
 }
 
 #[cfg(test)]
