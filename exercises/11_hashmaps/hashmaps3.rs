@@ -31,13 +31,33 @@ fn build_scores_table(results: &str) -> HashMap<&str, TeamScores> {
         // Keep in mind that goals scored by team 1 will be the number of goals
         // conceded by team 2. Similarly, goals scored by team 2 will be the
         // number of goals conceded by team 1.
+        let team_1 = scores.entry(team_1_name).or_default();
+        team_1.goals_scored += team_1_score;
+        team_1.goals_conceded += team_2_score;
+
+        let team_2 = scores.entry(team_2_name).or_default();
+        team_2.goals_scored += team_2_score;
+        team_2.goals_conceded += team_1_score;
     }
 
     scores
 }
 
 fn main() {
-    // You can optionally experiment here.
+    let results = "England,France,4,2\nGermany,England,2,1";
+    let scores = build_scores_table(results);
+
+    for name in ["England", "France", "Germany"] {
+        let team = scores.get(name).unwrap();
+        println!(
+            "{name}: {} gol, {} kebobolan",
+            team.goals_scored, team.goals_conceded
+        );
+    }
+
+    let england = scores.get("England").unwrap();
+    assert_eq!(england.goals_scored, 5);
+    assert_eq!(england.goals_conceded, 4);
 }
 
 #[cfg(test)]
