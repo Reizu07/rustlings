@@ -28,10 +28,41 @@ mod my_module {
 
     // TODO: Complete the function as described above.
     // pub fn transformer(input: ???) -> ??? { ??? }
+    pub fn transformer(input: Vec<(String, Command)>) -> Vec<String> {
+        let mut output = Vec::new();
+
+        for (string, command) in input {
+            let transformed_string = match command {
+                Command::Uppercase => string.to_uppercase(),
+                Command::Trim => string.trim().to_string(),
+                Command::Append(times) => {
+                    let mut result = string.clone();
+                    for _ in 0..times {
+                        result.push_str("bar");
+                    }
+                    result
+                }
+            };
+            output.push(transformed_string);
+        }
+
+        output
+    }
 }
 
 fn main() {
-    // You can optionally experiment here.
+    let examples = [
+        ("Uppercase", "hello", Command::Uppercase, "HELLO"),
+        ("Trim", "  hello  ", Command::Trim, "hello"),
+        ("Append(2)", "foo", Command::Append(2), "foobarbar"),
+    ];
+
+    for (label, text, command, expected) in examples {
+        let output = my_module::transformer(vec![(text.to_string(), command)]);
+
+        assert_eq!(output, [expected]);
+        println!("{label} {text:?} -> {:?}", output[0]);
+    }
 }
 
 #[cfg(test)]
@@ -39,6 +70,7 @@ mod tests {
     // TODO: What do we need to import to have `transformer` in scope?
     // use ???;
     use super::Command;
+    use super::my_module::transformer;
 
     #[test]
     fn it_works() {
